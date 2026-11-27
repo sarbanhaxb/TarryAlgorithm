@@ -1,0 +1,163 @@
+﻿<Window x:Class="TarryAlgorithmLab.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Алгоритм Тарри — вариант 8"
+        Width="1100" Height="780"
+        MinWidth="1050" MinHeight="700"
+        WindowStartupLocation="CenterScreen"
+        Background="#F8FAFC">
+
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="170"/>
+        </Grid.RowDefinitions>
+
+        <StackPanel Margin="0,0,0,20">
+            <TextBlock Text="Алгоритм Тарри"
+                       FontSize="27"
+                       FontWeight="Bold"
+                       Foreground="#0F172A"/>
+
+            <TextBlock Text="Лабораторная № 4 · Вариант 8 · Обход графа"
+                       FontSize="14"
+                       Foreground="#64748B"
+                       Margin="0,5,0,0"/>
+        </StackPanel>
+
+        <StackPanel Grid.Row="1"
+                    Orientation="Horizontal"
+                    Margin="0,0,0,16">
+
+            <TextBlock Text="Начальная вершина:"
+                       VerticalAlignment="Center"
+                       Margin="0,0,10,0"/>
+
+            <ComboBox x:Name="StartCombo"
+                      Width="85" Height="34"
+                      Margin="0,0,15,0"/>
+
+            <Button Content="Следующий шаг"
+                    Padding="16,8"
+                    Margin="0,0,8,0"
+                    Click="Step_Click"/>
+
+            <Button Content="Выполнить полностью"
+                    Padding="16,8"
+                    Margin="0,0,8,0"
+                    Background="#4F46E5"
+                    Foreground="White"
+                    Click="RunAll_Click"/>
+
+            <Button Content="Сбросить"
+                    Padding="16,8"
+                    Click="Reset_Click"/>
+        </StackPanel>
+
+        <Border Grid.Row="2"
+                Background="White"
+                CornerRadius="12"
+                Padding="15">
+
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="260"/>
+                </Grid.ColumnDefinitions>
+
+                <Canvas x:Name="GraphCanvas"
+                        Width="720"
+                        Height="420"
+                        HorizontalAlignment="Left"
+                        VerticalAlignment="Center"/>
+
+                <StackPanel Grid.Column="1"
+                            Margin="12,12,0,0">
+
+                    <TextBlock Text="Состояние обхода"
+                               FontSize="18"
+                               FontWeight="Bold"
+                               Margin="0,0,0,12"/>
+
+                    <TextBlock x:Name="StatusText"
+                               FontSize="15"
+                               FontWeight="SemiBold"
+                               TextWrapping="Wrap"
+                               Margin="0,0,0,12"/>
+
+                    <TextBlock x:Name="StatisticsText"
+                               FontSize="14"
+                               Foreground="#475569"
+                               TextWrapping="Wrap"
+                               Margin="0,0,0,20"/>
+
+                    <TextBlock Text="Обозначения"
+                               FontSize="16"
+                               FontWeight="Bold"
+                               Margin="0,0,0,10"/>
+
+                    <TextBlock Text="Оранжевая вершина — маркер"
+                               TextWrapping="Wrap"
+                               Margin="0,0,0,8"/>
+
+                    <TextBlock Text="Серое ребро — 0/2"
+                               Margin="0,0,0,8"/>
+
+                    <TextBlock Text="Жёлтое ребро — 1/2"
+                               Margin="0,0,0,8"/>
+
+                    <TextBlock Text="Зелёное ребро — 2/2"
+                               Margin="0,0,0,8"/>
+
+                    <TextBlock Text="Стрелка — последний переход"
+                               TextWrapping="Wrap"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <Border Grid.Row="3"
+                Background="White"
+                CornerRadius="12"
+                Padding="15"
+                Margin="0,14,0,0">
+
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="300"/>
+                </Grid.ColumnDefinitions>
+
+                <StackPanel Margin="0,0,20,0">
+                    <TextBlock Text="Последний переход"
+                               FontWeight="Bold"
+                               FontSize="16"/>
+
+                    <TextBlock x:Name="DescriptionText"
+                               TextWrapping="Wrap"
+                               Margin="0,8,0,15"/>
+
+                    <TextBlock Text="Маршрут маркера:"
+                               FontWeight="Bold"/>
+
+                    <TextBlock x:Name="RouteText"
+                               TextWrapping="Wrap"
+                               Margin="0,6,0,0"/>
+                </StackPanel>
+
+                <StackPanel Grid.Column="1">
+                    <TextBlock Text="Журнал переходов"
+                               FontWeight="Bold"
+                               Margin="0,0,0,6"/>
+
+                    <ListBox x:Name="HistoryList"
+                             Height="105"
+                             BorderThickness="0"
+                             FontFamily="Consolas"
+                             FontSize="12"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+    </Grid>
+</Window>
